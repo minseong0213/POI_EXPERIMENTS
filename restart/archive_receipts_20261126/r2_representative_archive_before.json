@@ -1,0 +1,22 @@
+{
+  "cca_duplicate_provenance.tar.gz": {
+    "size": 1643,
+    "md5": "cf11d3d5fab97f6d49cdba4e9731e158"
+  },
+  "cleanup_receipts.tar.gz": {
+    "size": 7813,
+    "md5": "03753dacf69dd21114e1f669cdbbfce9"
+  },
+  "historical_representative_html.tar.gz": {
+    "size": 99043009,
+    "md5": "366e58e1343b4669cf66f4fff237d1f5"
+  },
+  "lime10_provenance.tar.gz": {
+    "size": 180635,
+    "md5": "3dcc10603ecf15121123e1e18bc984ad"
+  },
+  "remaining_html_provenance.tar.gz": {
+    "size": 343905,
+    "md5": "baff392892779966007d25d393ad686b"
+  }
+}

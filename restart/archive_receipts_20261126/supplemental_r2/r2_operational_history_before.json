@@ -1,0 +1,214 @@
+{
+  "failed-live-r9-20261026/cron_absence.json": [
+    117,
+    "e3c220a2ff60bbd8651fbc632b25ec33"
+  ],
+  "failed-live-r9-20261026/evidence_manifest.json": [
+    2043,
+    "3befc7c5a5c7e7b32be100e324d53873"
+  ],
+  "failed-live-r9-20261026/failure.log": [
+    1208,
+    "49222f52f5b520f0342ed7e621fe6462"
+  ],
+  "failed-live-r9-20261026/lifecycle_journal.jsonl": [
+    20686,
+    "3634f9452b71181a89c25ebb47a5402f"
+  ],
+  "failed-live-r9-20261026/manifest.json": [
+    2845,
+    "4a28f7e29e8f4858577c627940c48229"
+  ],
+  "failed-live-r9-20261026/payload_closure.json": [
+    9975,
+    "443992344c3ecede67016e394397e9e6"
+  ],
+  "failed-live-r9-20261026/preflight_execution_closure.json": [
+    4587,
+    "f33f71a50b933a489adc42567a904795"
+  ],
+  "failed-live-r9-20261026/provider_absence.json": [
+    1022,
+    "390257ee41171f34533828a1c733cb65"
+  ],
+  "failed-live-r9-20261026/repair_launch_identity.json": [
+    1327,
+    "b5b209d6b2e06f59c6f43db127bd57a6"
+  ],
+  "failed-live-r9-20261026/snapshot_metadata.json": [
+    7806,
+    "ad1dbedf6fdf13916000332e2edd37e5"
+  ],
+  "lifecycle-preservation/poi-followup-20261023-r9-001/snapshot.metadata.json": [
+    7806,
+    "ad1dbedf6fdf13916000332e2edd37e5"
+  ],
+  "lifecycle-preservation/poi-followup-20261023-r9-001/snapshot.tar": [
+    92160,
+    "90de1136938bd0310ca49e18c71ba520"
+  ],
+  "lifecycle-preservation/poi-followup-20261026-r10-001/snapshot.metadata.json": [
+    6334786,
+    "sha256:d991eb8cc3130ee24c93a54579ac4a615869e42ade9a05c47581b6ea6bf60977"
+  ],
+  "lifecycle-preservation/poi-followup-20261026-r10-001/snapshot.tar": [
+    459878400,
+    "sha256:8f9453c02666ffebbbaf4d79dc3db95ebaaf86dca6d68384b2aa5f2a10b47865"
+  ],
+  "primary-r10-handoff-20261026/candidate.json": [
+    216279,
+    "e29699eff09685fcd78e310d67d4b2ea"
+  ],
+  "primary-r10-handoff-20261026/combined_manifest.json": [
+    232905,
+    "e776db49d42234dfc09e232379267831"
+  ],
+  "primary-r10-handoff-20261026/current_report.md": [
+    4051,
+    "aa98197774fc256dea2c0066a3438a88"
+  ],
+  "primary-r10-handoff-20261026/dry_run.json": [
+    211,
+    "539d492f85cf5e5e92082e4f4ac2f409"
+  ],
+  "primary-r10-handoff-20261026/execution_preflight.json": [
+    5360,
+    "7441e3546e0571207cfd8995f6347256"
+  ],
+  "primary-r10-handoff-20261026/lifecycle_journal_snapshot.jsonl": [
+    10549,
+    "a42a3bb4da911e7f36f5af369943e880"
+  ],
+  "primary-r10-handoff-20261026/manifest.json": [
+    11987,
+    "e98282d90a473de73ce3371e35c6c977"
+  ],
+  "primary-r10-handoff-20261026/next_action.json": [
+    1307,
+    "ffd6313f5650ccc5f12509c89a69fd43"
+  ],
+  "primary-r10-handoff-20261026/operator_final_response.txt": [
+    1845,
+    "08678cf7fa08b05afc9eb3aa5cad2257"
+  ],
+  "primary-r10-handoff-20261026/operator_launch_identity.json": [
+    1472,
+    "3871d76d98c040c11495a861d6d1c144"
+  ],
+  "primary-r10-handoff-20261026/operator_launch_receipt.json": [
+    1566,
+    "fa043ba865867dea227a323b1e97686f"
+  ],
+  "primary-r10-handoff-20261026/operator_operational_handoff.json": [
+    3496,
+    "108cd069940952e940f17fb4a47404f4"
+  ],
+  "primary-r10-handoff-20261026/operator_operator_commands.md": [
+    4032,
+    "45790b699dc624101ce3156a14159fd3"
+  ],
+  "primary-r10-handoff-20261026/operator_sanitized_provider_observation.json": [
+    1589,
+    "8eb8023a7bd8ca206aebb2b10a5f3d2b"
+  ],
+  "primary-r10-handoff-20261026/operator_source_verification.json": [
+    2707,
+    "cbea9dbf21bcb00acfb7f3c0cf739cc7"
+  ],
+  "primary-r10-handoff-20261026/operator_task.txt": [
+    3654,
+    "dfd31d306efe19de432bd00311a96299"
+  ],
+  "primary-r10-handoff-20261026/operator_watchdog_observation.json": [
+    3554,
+    "6cdf79e8348290a1ab1e2855f190732b"
+  ],
+  "primary-r10-handoff-20261026/payload_manifest.json": [
+    207589,
+    "b10b3d1bd6130aa11d1d02629b2a5e2b"
+  ],
+  "primary-r10-handoff-20261026/producer_final_response.txt": [
+    1730,
+    "462419e5919cf099debc30c0add4cefc"
+  ],
+  "primary-r10-handoff-20261026/producer_launch_identity.json": [
+    1327,
+    "b5b209d6b2e06f59c6f43db127bd57a6"
+  ],
+  "primary-r10-handoff-20261026/producer_launch_receipt.json": [
+    1421,
+    "9eefc828f795fb09424659788e966e55"
+  ],
+  "primary-r10-handoff-20261026/producer_task.txt": [
+    426,
+    "183e395b37fe738de991eccaf039e19e"
+  ],
+  "primary-r10-handoff-20261026/progress_report.json": [
+    1719,
+    "da49879ac415917b7070aa15f9be46a5"
+  ],
+  "primary-r10-handoff-20261026/r9_failure_r2_receipt.json": [
+    292,
+    "bff2228ff66ea310f26e1c3a11c4b456"
+  ],
+  "primary-r10-handoff-20261026/r9_quarantine.json": [
+    1505,
+    "3b947743c991b257abfed5142168656a"
+  ],
+  "primary-r10-handoff-20261026/raw_rf_isolation.json": [
+    2926,
+    "687360080edcc2be0cc0deba784a59b1"
+  ],
+  "primary-r10-handoff-20261026/reactivation_proof.json": [
+    711,
+    "57694ce45ed630e47dff86cc9fe77a9a"
+  ],
+  "primary-r10-handoff-20261026/requirements.json": [
+    23699,
+    "d8006fc9d8ff56fa6303ecd79a57aafe"
+  ],
+  "primary-r10-handoff-20261026/reviewer_final_response.txt": [
+    585,
+    "a2b78ab51bc30da4f9918be76b9b6482"
+  ],
+  "primary-r10-handoff-20261026/reviewer_launch_identity.json": [
+    884,
+    "71d33c72d4df1cfd8db3ddf280db09c7"
+  ],
+  "primary-r10-handoff-20261026/reviewer_launch_receipt.json": [
+    978,
+    "732e57dbdbc43b0c9a41c65e96585e43"
+  ],
+  "primary-r10-handoff-20261026/reviewer_report.md": [
+    24332,
+    "742e814a9dc0d1df64ba0d447bf4808f"
+  ],
+  "primary-r10-handoff-20261026/reviewer_review_request.txt": [
+    713,
+    "1c4ad13bdcb2038f19e6bb9f5ab749a9"
+  ],
+  "primary-r10-handoff-20261026/reviewer_verdict.json": [
+    32662,
+    "5f0e2ff0151e06c08f2c5fea81bd9515"
+  ],
+  "primary-r10-handoff-20261026/scope_state.json": [
+    28058,
+    "969cc151d48021733659213d19aac3de"
+  ],
+  "primary-r10-handoff-20261026/tests.log": [
+    248,
+    "e6f1a44a696c01d0c5933b8a5741a936"
+  ],
+  "primary-r10-handoff-20261026/tests.xml": [
+    12073,
+    "65524349840e89044a655e0b69c5f5bc"
+  ],
+  "primary-r10-handoff-20261026/usage.json": [
+    18099,
+    "fa7ffcd4eceb2ebd96559e782dd25b93"
+  ],
+  "primary-r10-handoff-20261026/watchdog.json": [
+    424,
+    "918a6f5a932e5dc9e9cb6234899e65e8"
+  ]
+}

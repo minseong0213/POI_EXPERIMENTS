@@ -1,0 +1,26 @@
+{
+  "_SUCCESS.json": {
+    "size": 882,
+    "md5": "5b1700038154e70f8e78be98b6da693e"
+  },
+  "poi_adversarial_data_final.csv": {
+    "size": 8443210,
+    "md5": "097d32dd0492e026b0a01c8d37b71aa3"
+  },
+  "poi_data_region.csv": {
+    "size": 8639570,
+    "md5": "c21f372f38938fed0eb3a2518e567c28"
+  },
+  "region_counts.csv": {
+    "size": 1313,
+    "md5": "8e6698055346d0e49564c418c54b3499"
+  },
+  "report.json": {
+    "size": 6983,
+    "md5": "2c04da34097d6d874094d00cfbe28613"
+  },
+  "sample_manifest.csv": {
+    "size": 1321897,
+    "md5": "296f915e1ad9b84ea70d02fb8a87b412"
+  }
+}

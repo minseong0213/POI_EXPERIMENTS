@@ -9,28 +9,34 @@
 
 ## 역할 분리
 
-| 역할 | TOML 설정 | 모델·추론 강도 | 책임 | 금지 사항 |
+| 역할 | 프로젝트 설정 | 모델·추론 강도 | 책임 | 금지 사항 |
 | --- | --- | --- | --- | --- |
-| 실험 에이전트 | `.codex/agents/poi-experiment-runner.toml` | `gpt-5.6-sol`, `xhigh` | 코드, 실험, 표, 그림, 보고서 생성 | 자기 결과만으로 최종 완료 선언 |
-| 검수 에이전트 | `.codex/agents/independent-experiment-audit.toml` | `gpt-6-astra`, `medium` | 원 계획과 실제 원자료·코드 독립 대조 | 실험 코드나 기존 증적 수정 |
+| 최상위 에이전트 | `.codex/config.toml` | `gpt-6.2-astra`, `xhigh` | 범위 결정, 역할 배정 및 결과 전달 | 자체 판단만으로 독립 검수 대체 |
+| 실험 에이전트 | `.codex/agents/poi-experiment-runner.toml` | `gpt-6.2-sol`, `high` | 코드, 실험, 표, 그림, 보고서 생성 | 자기 결과만으로 최종 완료 선언 |
+| 검수 에이전트 | `.claude/agents/independent-experiment-audit.md` | `claude-opus-5-5`, `xhigh` | 원 계획과 실제 원자료·코드 독립 대조 | 실험 코드나 기존 증적 수정 |
 | 자동 감사 | 실행 스크립트 | 결정적 코드 | cardinality, split, 파일 형식 검사 | 보고서 존재만으로 의미적 요구 충족 판정 |
 
-프로젝트 전역 멀티 에이전트 설정은 `.codex/config.toml`에 둔다. 모델명, 추론 강도,
-역할별 핵심 지침은 Markdown 문서에만 선언하지 않고 역할별 TOML에 고정한다. 이 문서는
-역할 호출 순서, 증적 검사 항목, 완료 판정처럼 TOML 값만으로 표현할 수 없는 운영 계약을
-담는다. 두 파일의 내용이 다르면 TOML의 실행 설정과 이 문서의 완료 게이트를 모두
-충족해야 하며, 임의로 한쪽을 완화해서는 안 된다.
+프로젝트 기본 모델과 실험 역할은 Codex 설정에, 검수 역할은 Claude Code 에이전트 설정에
+고정한다. 해당 모델과 effort로 실행하며 이 문서의 완료 기준도 충족해야 한다.
 
-실험과 검수는 반드시 서로 다른 에이전트로 실행한다. 검수 에이전트는
-`fork_turns="none"`인 새 컨텍스트로 시작한다. 프롬프트에는 원 요구사항 문서, artifact
-경로, 검사 항목만 전달한다. “완료됐는지 확인하라” 대신 “각 요구사항을
-PASS/PARTIAL/FAIL/NOT_RUN으로 판정하라”고 지시한다. 검수 보고서에는 실제 요청한 모델
-`gpt-6-astra`, 추론 강도 `medium`, 역할과 검사 범위를 기록한다.
+실험과 검수는 별도 에이전트로 실행한다. 검수는 앞선 대화를 이어받지 않는 새 Claude Code
+프로세스로 시작한다. 원 요구사항 문서, artifact 경로와 검사 항목을 전달하고 각 요건을
+PASS/PARTIAL/FAIL/NOT_RUN으로 판정하도록 한다. 검수 보고서에는 요청 및 확인된 모델,
+추론 강도 `xhigh`, 역할과 검사 범위를 기록한다.
 
-현재 세션에서 이미 실행 중인 루트 에이전트의 모델은 작업 도중 교체할 수 없다. 실제
-실험 작업은 `poi_experiment_runner` 역할로 시작하고, 검수는
-`independent_experiment_audit` 역할로 시작한다. 역할 TOML에 고정된 모델과 추론 강도를
-호출 시 별도 값으로 덮어쓰지 않는다.
+```bash
+env -u CLAUDE_CODE_EFFORT_LEVEL claude --print \
+  --agent independent_experiment_audit --model claude-opus-5-5 \
+  --effort xhigh --permission-mode plan --no-session-persistence \
+  --tools "Read,Grep,Glob,Bash" \
+  --strict-mcp-config --mcp-config '{"mcpServers":{}}' --output-format json < review_prompt.md
+```
+
+부모 에이전트는 JSON의 실행 모델을 확인하고 Claude의 판정을 지정된 검수 경로에 그대로
+보존한다. 모델 불일치나 호출 실패는 해당 검수의 NOT_RUN으로 기록한다.
+
+최상위 모델 설정은 새 세션에 적용된다. 실험 역할 메뉴가 이전 설정을 표시하면
+`gpt-6.2-sol`과 `high`를 명시한 새 에이전트에 역할 파일을 전달한다.
 
 ## 필수 판정표
 
@@ -49,8 +55,9 @@ PASS/PARTIAL/FAIL/NOT_RUN으로 판정하라”고 지시한다. 검수 보고�
 
 ```text
 role: independent_reviewer
-requested_model: gpt-6-astra
-reasoning_effort: medium
+requested_model: claude-opus-5-5
+observed_model: claude-opus-5-5
+reasoning_effort: xhigh
 fork_context: none
 review_scope: <plan and artifact paths>
 ```

@@ -1,0 +1,6 @@
+_SUCCESS.json
+poi_adversarial_data_final.csv
+poi_data_region.csv
+region_counts.csv
+report.json
+sample_manifest.csv

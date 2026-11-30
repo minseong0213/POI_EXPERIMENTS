@@ -1,3 +1,7 @@
+# POI 프로젝트의 새 Codex 세션에서 최상위 에이전트 모델과 추론 강도를 지정한다.
+model = "gpt-6.2-astra"
+model_reasoning_effort = "xhigh"
+
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 2

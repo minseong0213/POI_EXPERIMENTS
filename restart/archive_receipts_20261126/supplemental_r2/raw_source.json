@@ -1,0 +1,6 @@
+{
+  "local": "data/source/poi_data_region.csv",
+  "remote": "r2:ml-experiments/datasets/poi/poi_data_region.csv",
+  "size": 232753036,
+  "md5": "d2dbbf9d83fb33fc7b0d81a773d53c9e"
+}

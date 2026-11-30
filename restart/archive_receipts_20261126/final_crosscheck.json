@@ -1,0 +1,56 @@
+{
+  "legacy": "r2:ml-experiments/legacy/poi/2026-11-26/",
+  "verified_remote_groups": {
+    "r2_results": {
+      "count": 13137,
+      "bytes": 1466006990,
+      "sha256_previously_verified": 0
+    },
+    "r2_generated_subset": {
+      "count": 6,
+      "bytes": 18413855,
+      "sha256_previously_verified": 0
+    },
+    "r2_representative_archive": {
+      "count": 5,
+      "bytes": 99577005,
+      "sha256_previously_verified": 0
+    },
+    "r2_attack_dataset": {
+      "count": 1,
+      "bytes": 227829620,
+      "sha256_previously_verified": 0
+    },
+    "r2_checkpoints": {
+      "count": 6,
+      "bytes": 271723,
+      "sha256_previously_verified": 0
+    },
+    "r2_logs": {
+      "count": 211,
+      "bytes": 47840515,
+      "sha256_previously_verified": 0
+    },
+    "r2_operational_history": {
+      "count": 53,
+      "bytes": 467233733,
+      "sha256_previously_verified": 2
+    }
+  },
+  "verified_archives": {
+    "workspace.tar.gz": 241353079,
+    "reference_assets.tar.gz": 2263657,
+    "reviews.tar.gz": 127312881,
+    "previous_legacy.tar.gz": 990495427,
+    "unified.tar.gz": 2439238929
+  },
+  "total_migrated_remote_objects": 13419,
+  "old_remote_objects_remaining": 0,
+  "local_staging_remaining": false,
+  "raw_source": {
+    "local": "data/source/poi_data_region.csv",
+    "remote": "r2:ml-experiments/datasets/poi/poi_data_region.csv",
+    "size": 232753036,
+    "md5": "d2dbbf9d83fb33fc7b0d81a773d53c9e"
+  }
+}

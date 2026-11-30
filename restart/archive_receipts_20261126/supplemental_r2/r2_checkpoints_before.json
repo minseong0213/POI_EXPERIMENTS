@@ -1,0 +1,26 @@
+{
+  "poi-attacks-20260915-003/surrogate.pt": [
+    130141,
+    "a5808f291eb088fe8e62dab2be756b14"
+  ],
+  "poi-attacks-20260915-003/surrogate_encoder.json": [
+    852,
+    "e015db9432368bfdedca81008bb725b7"
+  ],
+  "poi-attacks-20260915-003/surrogate_training.csv": [
+    4661,
+    "f39b6642ece389449141047cdc3e2c3a"
+  ],
+  "poi-attacks-remediation-20261001-003/surrogate.pt": [
+    130557,
+    "dc14ad2a6aef3724986c819b93eb04b8"
+  ],
+  "poi-attacks-remediation-20261001-003/surrogate_encoder.json": [
+    852,
+    "694286314c1cda977f849b80325bc78d"
+  ],
+  "poi-attacks-remediation-20261001-003/surrogate_training.csv": [
+    4660,
+    "d7ac22a9681a20d6e9153811e8821c89"
+  ]
+}

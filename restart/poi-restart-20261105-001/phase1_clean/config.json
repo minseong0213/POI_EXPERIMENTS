@@ -1,0 +1,42 @@
+{
+  "seeds": [42, 202, 340],
+  "validation_thresholds": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95],
+  "backbone_tolerance_f1": 0.005,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261126,
+  "models": {
+    "decision_tree": {"max_depth": 14, "min_samples_leaf": 5},
+    "random_forest": {"n_estimators": 200, "min_samples_leaf": 2, "n_jobs": 2},
+    "xgboost": {"n_estimators": 250, "max_depth": 6, "learning_rate": 0.05, "subsample": 0.9, "colsample_bytree": 0.9, "n_jobs": 2, "eval_metric": "logloss"},
+    "lightgbm": {"n_estimators": 250, "num_leaves": 31, "learning_rate": 0.05, "subsample": 0.9, "colsample_bytree": 0.9, "n_jobs": 2},
+    "catboost": {"iterations": 250, "depth": 6, "learning_rate": 0.05, "thread_count": 2, "loss_function": "Logloss"}
+  },
+  "tabpfn": {
+    "n_estimators": 8,
+    "device": "cuda",
+    "api_version": "8.1.0",
+    "balance_probabilities": true,
+    "checkpoints": {
+      "tabpfn_v2_5": {
+        "path": "checkpoints/tabpfn-v2.5-classifier-v2.5_default.ckpt",
+        "repository": "Prior-Labs/tabpfn_2_5",
+        "revision": "6c45f3a6d0d07c6c5f62572e04a0c2929de91b8b",
+        "sha256": "5d7170e2d3af01f9c501bb09ec3bd12e9944f8604de18002c647873c6ec04a12"
+      },
+      "tabpfn_v2_6": {
+        "path": "checkpoints/tabpfn-v2.6-classifier-v2.6_default.ckpt",
+        "repository": "Prior-Labs/tabpfn_2_6",
+        "revision": "24148873a9a5992b429833d07363690dcffd02a8",
+        "sha256": "0578fa56f97e11024e31735aaec2c4e7332584b7730242fbaf6c0bbd0299206a"
+      },
+      "tabpfn_v3": {
+        "path": "checkpoints/tabpfn-v3-classifier-v3_default.ckpt",
+        "repository": "Prior-Labs/tabpfn_3",
+        "revision": "24a16a89d245878b846555110985634aa2e656d7",
+        "sha256": "d0d865d54dfbc524f5703104be90620182dca7e5fb2c16de72e9959ea18f3988"
+      }
+    }
+  },
+  "embedding": {"seed": 42, "per_region": 200, "tsne_iterations": 1000, "umap_neighbors": 15, "dendrogram_bootstrap": 200},
+  "statistics": {"seed": 20261128, "permutations": 999, "bootstrap_replicates": 1000}
+}

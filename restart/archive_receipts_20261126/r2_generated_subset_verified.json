@@ -1,0 +1,7 @@
+{
+  "source": "r2:ml-experiments/datasets/poi/subsets/poi_34k_seed42_v1/",
+  "archive": "r2:ml-experiments/legacy/poi/2026-11-26/r2_generated_subset/",
+  "count": 6,
+  "bytes": 18413855,
+  "method": "key, size and MD5"
+}

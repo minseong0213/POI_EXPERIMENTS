@@ -1,0 +1,5 @@
+{
+  "removed": "legacy/staging_20261126/unified",
+  "backup": "r2:ml-experiments/legacy/poi/2026-11-26/local_workspace/unified.tar.gz",
+  "guard": "verified archive sha256 and unchanged staged tree since packaging"
+}

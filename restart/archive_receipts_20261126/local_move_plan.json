@@ -1,0 +1,69 @@
+{
+  "unified": [
+    "new"
+  ],
+  "reviews": [
+    "reports"
+  ],
+  "workspace": [
+    "configs",
+    "src",
+    "scripts",
+    "tests",
+    "vendor",
+    "experiments",
+    "graphify-system",
+    "artifacts",
+    "build",
+    ".pytest_cache",
+    "requirements.txt",
+    "requirements.lock",
+    "pyproject.toml",
+    ".gitmodules",
+    "README.md",
+    "data/poi_34k_seed42",
+    "data/source/poi_adversarial_data_final.csv",
+    "restart/inventory_20261105",
+    "restart/research_restart_20261105.md",
+    "restart/opus_literature_request_20261105.md",
+    "restart/opus_literature_result_20261105.json",
+    "restart/poi-restart-20261105-001/source",
+    "restart/poi-restart-20261105-001/configs",
+    "restart/poi-restart-20261105-001/tests",
+    "restart/poi-restart-20261105-001/README.md",
+    "restart/poi-restart-20261105-001/TABLEONE_PACKAGE.md",
+    "restart/poi-restart-20261105-001/RAW_SPLIT_PREPARATION.md",
+    "restart/poi-restart-20261105-001/inputs",
+    "restart/poi-restart-20261105-001/DATA_CONTRACT.md",
+    "restart/poi-restart-20261105-001/reports",
+    "restart/poi-restart-20261105-001/CLEAN_DESCRIPTIVE_SUPPLEMENT.md",
+    "restart/poi-restart-20261105-001/LITERATURE_AND_FIGURES.md",
+    "docs/dataset.md",
+    "docs/templates",
+    "docs/experiments.md",
+    "docs/repository_layout.md",
+    "docs/assets",
+    "docs/results.md",
+    "docs/overview",
+    "docs/experiments/2026-09-15_experiment_progress_report.md",
+    "docs/experiments/2026-10-01_remediation_execution.md",
+    "docs/experiments/2026-10-06_no_coordinate_comparison.md",
+    "docs/experiments/2026-10-06_completion_check.md",
+    "docs/experiments/orchestration_protocol.md",
+    "docs/experiments/2026-11-04_poi_operational_transition_status.md",
+    "docs/experiments/2026-11-04_notion_handoff.md"
+  ],
+  "previous_legacy": [
+    "legacy/migration-20261020.jsonl",
+    "legacy/artifacts",
+    "legacy/README.md",
+    "legacy/docs",
+    "legacy/migration-documents-20261020.json",
+    "legacy/new",
+    "legacy/legacy",
+    "legacy/migration-results-hub-20261020.json"
+  ],
+  "reference_assets": [
+    "resources"
+  ]
+}
