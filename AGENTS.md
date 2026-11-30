@@ -36,7 +36,8 @@ These rules apply to the entire repository.
 - `main`에는 독립 검수를 통과한 코드·문서·결과만 merge한다. `develop`·`release` 같은
   서비스용 브랜치는 두지 않는다.
 - 작업 브랜치는 `main`에서 만들고 이름은 항상 3단계 `exp/<작업내용>/<작업자>`로 쓴다.
-  예: `exp/clean-ablation/minseong0213`.
+  예: `exp/clean-ablation/minseong`.
+  - `<작업자>`는 GitHub 아이디(`minseong0213`)가 아니라 이름(`minseong`)만 쓴다.
   - 각 단계는 영문 소문자·숫자·하이픈(kebab-case)만 쓴다. 한글과 공백은 쓰지 않는다.
   - 앞에 `/`를 붙이지 않고, 2단계나 4단계 이름을 만들지 않는다. git은 `exp/a`와
     `exp/a/b`를 동시에 둘 수 없다.
