@@ -31,6 +31,38 @@ These rules apply to the entire repository.
 - 주석을 지원하지 않는 형식은 문법을 깨뜨리지 않도록 해당 형식에 맞는 인접한
   문서에 한국어 설명을 기록한다.
 
+## Git 브랜치 전략
+
+- `main`에는 독립 검수를 통과한 코드·문서·결과만 merge한다. `develop`·`release` 같은
+  서비스용 브랜치는 두지 않는다.
+- 작업 브랜치는 `main`에서 만들고 이름은 항상 3단계 `exp/<작업내용>/<작업자>`로 쓴다.
+  예: `exp/clean-ablation/minseong0213`.
+  - 각 단계는 영문 소문자·숫자·하이픈(kebab-case)만 쓴다. 한글과 공백은 쓰지 않는다.
+  - 앞에 `/`를 붙이지 않고, 2단계나 4단계 이름을 만들지 않는다. git은 `exp/a`와
+    `exp/a/b`를 동시에 둘 수 없다.
+  - 실행 회차(run-id)와 날짜는 브랜치가 아니라 결과 경로와 메타데이터에 기록한다.
+- merge한 브랜치는 로컬과 원격에서 삭제한다.
+- merge하지 않고 버리는 브랜치는 삭제 전에 `archive/<작업내용>-<YYYYMMDD>` 태그를 달아
+  원격에 push해 커밋을 보존한다.
+- 사용자 요청 없이 push, merge, 브랜치 삭제, force push를 하지 않는다.
+
+## 커밋 메시지
+
+- 형식은 `<type>(<scope>): <한국어 요약>`이고, 필요하면 빈 줄 뒤에 `-` 목록으로 변경
+  내용을 적는다.
+- type은 다음 중 하나를 쓴다.
+  - `feat`: 새 실험 코드·기능
+  - `fix`: 버그·오류 수정
+  - `refactor`: 동작을 바꾸지 않는 구조 변경
+  - `test`: 테스트 추가·수정
+  - `docs`: 문서·계획·연구 노트
+  - `chore`: 설정·의존성·정리 작업
+  - `result`: 실험 결과물(표, 그림, 리포트, 검수 기록) 추가·갱신
+- scope는 `attacks`, `phase1`, `review`처럼 실험 단계나 영역 이름을 쓴다.
+- 작업자 이름은 커밋 메시지에 쓰지 않는다. git author 정보로 기록한다.
+- 코드 변경과 `result` 커밋은 가능하면 나눈다. 대용량 산출물(parquet, 체크포인트 등)은
+  커밋하지 않고 R2에 보존한다.
+
 ## Agent roles and models
 
 - Top-level coordination uses `gpt-6.2-astra` at `xhigh` (매우 높음), configured in
