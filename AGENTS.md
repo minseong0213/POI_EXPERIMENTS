@@ -42,7 +42,16 @@ These rules apply to the entire repository.
   - 앞에 `/`를 붙이지 않고, 2단계나 4단계 이름을 만들지 않는다. git은 `exp/a`와
     `exp/a/b`를 동시에 둘 수 없다.
   - 실행 회차(run-id)와 날짜는 브랜치가 아니라 결과 경로와 메타데이터에 기록한다.
-- merge한 브랜치는 로컬과 원격에서 삭제한다.
+- 실험 브랜치(실행 결과에 배포 커밋 해시가 기록되는 브랜치)는 rebase하지 않는다. `main`을
+  받아올 때도, `main`에 넣을 때도 merge를 쓴다. GitHub PR은 **"Create a merge commit"**으로만
+  넣고 "Squash and merge"와 "Rebase and merge"는 쓰지 않는다. 결과에 기록된 커밋 해시가
+  `main` 히스토리에 그대로 남아야 재현성을 추적할 수 있다.
+- 문서만 다루는 브랜치(해석 문서 등)는 rebase로 `main`을 받아와도 된다.
+- 실험 브랜치는 PR로 `main`에 넣는다. PR의 독립 검수가 통과한 뒤에만 사용자가 merge한다
+  (아래 "PR 검수" 참고).
+- 재실행은 새 EXP_ID로 한다. 로컬에는 최신 회차 결과만 두고, 이전 회차는 R2 보존을 확인한
+  뒤 로컬에서 지운다. 회차 이력은 R2 결과와 git의 실행 기록으로 남긴다.
+- merge한 브랜치는 로컬과 원격에서 삭제한다. 커밋은 `main`의 merge 커밋을 통해 남는다.
 - merge하지 않고 버리는 브랜치는 삭제 전에 `archive/<작업내용>-<YYYYMMDD>` 태그를 달아
   원격에 push해 커밋을 보존한다.
 - 사용자 요청 없이 push, merge, 브랜치 삭제, force push를 하지 않는다.
@@ -72,16 +81,24 @@ These rules apply to the entire repository.
   Its configuration and instructions are in `.codex/agents/poi-experiment-runner.toml`.
   If the current tool still advertises an older fixed role, start a fresh Codex agent with
   the required model and effort and instruct it to load this role file.
-- The `independent_experiment_audit` role uses Claude Opus 5.5 (`claude-opus-5-5`) at
-  `xhigh` (매우 높음) through Claude Code. Its configuration is in
-  `.claude/agents/independent-experiment-audit.md`.
-- Do not override either role's model or reasoning effort at spawn time unless the user explicitly
+- The `independent_experiment_audit` role is filled by the model family **opposite to the one
+  that produced the work** (반대 계열 검수):
+  - Work produced by a Claude agent → review with Codex `gpt-6.2-astra` at `xhigh`, configured in
+    `.codex/agents/independent-experiment-audit.toml`.
+  - Work produced by a Codex agent → review with Claude Opus 5.5 (`claude-opus-5-5`) at `xhigh`,
+    configured in `.claude/agents/independent-experiment-audit.md`.
+  - If both families contributed to the reviewed scope, run both reviewers. Record the producing
+    family (from the execution records and commit trailers) in the review header.
+- Do not override any role's model or reasoning effort at spawn time unless the user explicitly
   changes the role configuration.
-- Start both roles as separate agents. Do not let the producing agent act as the sole reviewer.
-- Start every independent review in a fresh Claude Code process with no resume, continue, or
-  fork. The initial task must contain the original requirements and artifact paths, but not the
-  producing agent's conclusions. Verify the actual model from the CLI result before relying on it.
-- Every persisted review must record the requested model, reasoning effort, role, and review scope.
+- Start producing and reviewing roles as separate agents. Do not let the producing agent act as the
+  sole reviewer.
+- Start every independent review in a fresh process of the reviewer's CLI (`claude --print` or
+  `codex exec --ephemeral`) with no resume, continue, or fork. The initial task must contain the
+  original requirements and artifact paths, but not the producing agent's conclusions. Verify the
+  actual model from the CLI output before relying on it.
+- Every persisted review must record the producing family, requested and observed reviewer model,
+  reasoning effort, role, and review scope.
 
 ## Mandatory independent review
 
@@ -99,6 +116,14 @@ fresh-context review agent has independently checked it against the original exp
 5. Required checks include data splits and leakage features; model, region, seed, condition, and
    metric cardinality; attack constraints and provenance; test isolation; PNG/SVG rules; and the
    requested regional and clean/adversarial coverage of SHAP and LIME.
+   The review must also judge two items even when the plan was followed exactly:
+   - **설계 타당성 (design validity):** whether the data structure (code systems such as nested
+     category codes, coordinate system, sample allocation, class balance) fits the statistical
+     methods, encodings, and ablations that were used.
+   - **주장 검증 (claim verification):** whether every conclusion sentence in the reports and
+     analysis documents cites a number, and whether that number actually supports the sentence
+     (for example, a confidence interval excluding 0 must not be described as equivalence, and
+     validation results must not be described as generalization performance).
 6. A `PARTIAL`, `FAIL`, or `NOT_RUN` item must remain visible in status reports and delivery notes.
    The producing agent must not mark the containing scope complete unless the original plan
    explicitly allows that item to remain pending.
@@ -107,3 +132,12 @@ fresh-context review agent has independently checked it against the original exp
 
 Follow [the independent review protocol](docs/experiments/independent_review_protocol.md) for the
 required review table and completion gate.
+
+## PR 검수
+
+- 실험 브랜치를 `main`에 넣을 때는 PR을 열고, 위 반대 계열 검수자가 PR을 검수한다.
+- 결과 파일은 git에서 제외돼 PR diff에 보이지 않는다. 검수자는 이 서버에서 실행해 로컬 결과와
+  R2를 직접 읽어야 하며, GitHub 화면의 코드 diff만으로 판정하지 않는다.
+- 검수자는 판정표를 `reports/99_independent_review/<scope>_<YYYYMMDD>/`에 남기고, 사용자가 승인한
+  경우 요약을 **지도교수 코멘트 형식**으로 PR에 남긴다(형식은 검수 프로토콜 참고).
+- 모든 필수 항목이 PASS여야 merge한다. 수정 후 재검수는 새 검수 세션으로 한다.
