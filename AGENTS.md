@@ -31,6 +31,13 @@ These rules apply to the entire repository.
 - 주석을 지원하지 않는 형식은 문법을 깨뜨리지 않도록 해당 형식에 맞는 인접한
   문서에 한국어 설명을 기록한다.
 
+## 워크트리 역할
+
+- 작업 하나에 Orca 워크트리 하나를 두고, 그 워크트리 에이전트가 해당 작업만 맡는다.
+- 컨트롤 워크트리(`main`)는 조정만 한다. 실험은 실험 워크트리, 해석 문서는 분석 워크트리가 맡는다.
+- 다른 워크트리의 작업이 필요하면 직접 하지 않고 컨트롤을 거쳐 인계 문서로 넘긴다.
+- 현재 워크트리 목록과 진행 상황은 `docs/operations/control.md`에 있다.
+
 ## Git 브랜치 전략
 
 - `main`에는 독립 검수를 통과한 코드·문서·결과만 merge한다. `develop`·`release` 같은
@@ -75,8 +82,11 @@ These rules apply to the entire repository.
 
 ## Agent roles and models
 
-- Top-level coordination uses `gpt-6.2-astra` at `xhigh` (매우 높음), configured in
-  `.codex/config.toml` for new Codex sessions.
+- Top-level coordination is done by the **control agent**: Claude Opus 5.5 (`claude-opus-5-5`) at
+  `medium`, running in the control worktree `/home/mlops/orca/projects/poi` on `main`. It only
+  delegates, tracks, and runs PR/review/merge steps; it does not write experiment code, run
+  experiments, or analyze results. Its working document is `docs/operations/control.md`.
+- `.codex/config.toml` sets `gpt-6.2-astra` at `xhigh` as the default for new Codex sessions.
 - The `poi_experiment_runner` coding and execution role uses `gpt-6.2-sol` at `high` (높음).
   Its configuration and instructions are in `.codex/agents/poi-experiment-runner.toml`.
   If the current tool still advertises an older fixed role, start a fresh Codex agent with

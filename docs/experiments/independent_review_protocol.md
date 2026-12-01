@@ -11,7 +11,7 @@
 
 | 역할 | 프로젝트 설정 | 모델·추론 강도 | 책임 | 금지 사항 |
 | --- | --- | --- | --- | --- |
-| 최상위 에이전트 | `.codex/config.toml` | `gpt-6.2-astra`, `xhigh` | 범위 결정, 역할 배정 및 결과 전달 | 자체 판단만으로 독립 검수 대체 |
+| 컨트롤 에이전트 | `docs/operations/control.md` | `claude-opus-5-5`, `medium` | 범위 정리, 역할 배정, 진행 확인, PR·검수·merge 진행 | 실험·분석 직접 수행, 자체 판단으로 독립 검수 대체 |
 | 실험 에이전트 | `.codex/agents/poi-experiment-runner.toml` | `gpt-6.2-sol`, `high` | 코드, 실험, 표, 그림, 보고서 생성 | 자기 결과만으로 최종 완료 선언 |
 | 검수 에이전트(Claude 계열) | `.claude/agents/independent-experiment-audit.md` | `claude-opus-5-5`, `xhigh` | Codex가 만든 작업을 원 계획·원자료·코드와 독립 대조 | 실험 코드나 기존 증적 수정 |
 | 검수 에이전트(Codex 계열) | `.codex/agents/independent-experiment-audit.toml` | `gpt-6.2-astra`, `xhigh` | Claude가 만든 작업을 원 계획·원자료·코드와 독립 대조 | 실험 코드나 기존 증적 수정 |
